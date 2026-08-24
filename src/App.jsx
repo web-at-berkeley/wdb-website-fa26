@@ -40,7 +40,7 @@ function App() {
                 <header className="site-header">
                     <a className="brand" href="#top"><img src={logoWhite} alt="WDB" /></a>
                     <nav aria-label="Main navigation">
-                        <a href="#about">About Us</a><a href="#services">Services</a><a href="#work">Social</a><a href="#contact">Work with us</a><a href="#apply">Apply</a>
+                        <a href="#about">About Us</a><a href="#services">Services</a><a href="#decal">Decal</a><a href="#contact">Work with us</a><a href="#apply">Apply</a>
                     </nav>
                 </header>
                 <img className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
@@ -62,7 +62,7 @@ function App() {
                 <div className="section-content industry-content"><div className="industry-list">
                     {tracks.map(([lead, title, heading, copy], index) => (
                         <button className={`industry-row ${openTrack === index ? 'is-open' : ''}`} key={title} onClick={() => setOpenTrack(index)}>
-                            <span className="industry-heading"><span>{lead}</span>{title}<b>→</b></span>
+                            <span className="industry-heading">{lead} {title}<b>→</b></span>
                             {openTrack === index && <span className="industry-copy"><strong>{heading}</strong><small>{copy}</small></span>}
                         </button>
                     ))}
