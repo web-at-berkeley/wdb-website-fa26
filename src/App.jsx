@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
+import ArrowButton from './components/ArrowButton.jsx'
 
-const arrowAsset = 'https://www.figma.com/api/mcp/asset/98bb6676-b7fa-4894-9ce4-ef3e297cbfb5.svg'
 const heroLaptop = '/home/hero/laptop.png'
 const heroPostit = '/home/hero/postit.png'
 const heroTag = '/home/hero/tag.png'
@@ -14,14 +16,6 @@ const industryGraphic = '/home/about/industry.png'
 const whereGraphic = '/home/where/where.png'
 const whereTopLeft = '/home/where/top-left-bg.png'
 const whereBottomLeft = '/home/where/btm-left-bg.png'
-const offerGraphic = '/home/weoffer/weoffer.png'
-const berkeleyLogo = '/berkeley-logo.png'
-const logoBlack = '/logo-black.png'
-const logoWhite = '/logo-white.png'
-
-function ArrowButton({ children }) {
-    return <a className="arrow-button" href="#contact"><span>{children}</span><img src={arrowAsset} alt="" /></a>
-}
 
 const tracks = [
     ['if', '{ industry }', 'Building The Next Generation Of Devs & Designers', "In our development initiative, we allow experienced developers to gain hands-on experience working with industry clients. Students will partake in the software engineering lifecycle, leading the design, build, and deployment stages of the client's website."],
@@ -31,19 +25,10 @@ const tracks = [
 
 function App() {
     const [openTrack, setOpenTrack] = useState(0)
-    const [menuOpen, setMenuOpen] = useState(false)
 
     return (
         <main className="site-shell">
-            <header className="site-header">
-                <a className="brand" href="#top"><img src={logoWhite} alt="WDB" /></a>
-                <nav aria-label="Main navigation" className={menuOpen ? 'is-open' : ''}>
-                    <a href="#about" onClick={() => setMenuOpen(false)}>About Us</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#decal" onClick={() => setMenuOpen(false)}>Decal</a><a href="#contact" onClick={() => setMenuOpen(false)}>Work with us</a><a href="#apply" onClick={() => setMenuOpen(false)}>Apply</a>
-                </nav>
-                <button className={`hamburger ${menuOpen ? 'is-open' : ''}`} aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>
-                    <span></span><span></span><span></span>
-                </button>
-            </header>
+            <Navbar></Navbar>
             <section className="hero-section" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
@@ -79,24 +64,7 @@ function App() {
                 <div className="section-content work-content"><div className="work-heading"><h2>Where We Work</h2><p>Students with experience at the world's most influential companies</p></div><img className="logo-wall" src={whereGraphic} alt="Companies where WDB members have worked" /></div>
             </section>
 
-            <section className="weoffer-section ruled-section" id="apply">
-                <div className="section-content weoffer-content"><div><h2>We Offer...</h2><p>Software Engineering<br />UI/UX Design<br />& Good Memories :)</p><ArrowButton>Learn More</ArrowButton></div><img src={offerGraphic} alt="WDB community event" /></div>
-            </section>
-
-            <footer className="site-footer" id="contact">
-                <div className="footer-left"><a href="mailto:hello@webatberkeley.org">Email - Work with Us!</a>
-                    <a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a>
-                </div>
-                <div className="footer-right"><a href="#about">About Us</a><a href="#services">Services</a><a href="#decal">Decal</a><a href="#contact">Work with Us</a><a href="#apply">Apply</a></div>
-                <hr style={{ width: "100%", height: 0, flex: "0 0 100%" }} />
-                <div className="footer-logos">
-                    <img className="footer-logo" src={logoBlack} alt="WDB" />
-                    <div className="footer-affiliation">
-                        <img src={berkeleyLogo} alt="University of California, Berkeley" />
-                        <small>© 2026 Web Development at Berkeley, All Rights Reserved</small>
-                    </div>
-                </div>
-            </footer>
+            <Footer></Footer>
         </main>
     )
 }
