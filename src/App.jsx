@@ -31,18 +31,22 @@ const tracks = [
 
 function App() {
     const [openTrack, setOpenTrack] = useState(0)
+    const [menuOpen, setMenuOpen] = useState(false)
 
     return (
         <main className="site-shell">
+            <header className="site-header">
+                <a className="brand" href="#top"><img src={logoWhite} alt="WDB" /></a>
+                <nav aria-label="Main navigation" className={menuOpen ? 'is-open' : ''}>
+                    <a href="#about" onClick={() => setMenuOpen(false)}>About Us</a><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#decal" onClick={() => setMenuOpen(false)}>Decal</a><a href="#contact" onClick={() => setMenuOpen(false)}>Work with us</a><a href="#apply" onClick={() => setMenuOpen(false)}>Apply</a>
+                </nav>
+                <button className={`hamburger ${menuOpen ? 'is-open' : ''}`} aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>
+                    <span></span><span></span><span></span>
+                </button>
+            </header>
             <section className="hero-section" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
-                <header className="site-header">
-                    <a className="brand" href="#top"><img src={logoWhite} alt="WDB" /></a>
-                    <nav aria-label="Main navigation">
-                        <a href="#about">About Us</a><a href="#services">Services</a><a href="#decal">Decal</a><a href="#contact">Work with us</a><a href="#apply">Apply</a>
-                    </nav>
-                </header>
                 <img className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
                 <img className="hero-postit" src={heroPostit} alt="" />
                 <img className="hero-tag" src={heroTag} alt="" />
@@ -84,7 +88,7 @@ function App() {
                     <a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a>
                 </div>
                 <div className="footer-right"><a href="#about">About Us</a><a href="#services">Services</a><a href="#decal">Decal</a><a href="#contact">Work with Us</a><a href="#apply">Apply</a></div>
-                <hr style={{width: "100%", height: 0, flex: "0 0 100%"}} />
+                <hr style={{ width: "100%", height: 0, flex: "0 0 100%" }} />
                 <div className="footer-logos">
                     <img className="footer-logo" src={logoBlack} alt="WDB" />
                     <div className="footer-affiliation">
