@@ -13,6 +13,7 @@
     "@vitejs/plugin-react": "4.3.4",
     "react": "latest",
     "react-dom": "latest",
+    "react-router-dom": "^7.18.2",
     "vite": "6.3.5"
   }
 }

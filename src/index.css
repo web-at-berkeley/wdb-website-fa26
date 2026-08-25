@@ -75,7 +75,7 @@ button {
 
 .hero-section,
 .who-section,
-.about-section,
+.industry-section,
 .work-section {
   min-height: 100vh;
 }
@@ -134,8 +134,24 @@ button {
   object-position: top left;
 }
 
+.hero-top-right {
+  right: 0;
+  top: 0;
+  width: 42.4%;
+  height: 31.8%;
+  object-fit: cover;
+}
+
 .hero-bottom-right {
   right: 0;
+  bottom: 0;
+  width: 42.4%;
+  height: 31.8%;
+  object-fit: cover;
+}
+
+.hero-bottom-left {
+  left: 0;
   bottom: 0;
   width: 42.4%;
   height: 31.8%;
@@ -213,20 +229,14 @@ button {
 }
 
 .who-section {
-  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .section-content {
-  width: min(86%, 1448px);
+  width: min(80%, 1500px);
   margin-inline: auto;
-}
-
-.who-section>.section-content {
-  position: absolute;
-  top: 50%;
-  left: 7.23%;
-  width: 85.54%;
-  transform: translateY(-50%);
 }
 
 .section-grid {
@@ -236,7 +246,7 @@ button {
   align-items: center;
 }
 
-.about-photo {
+.industry-photo {
   width: 100%;
   aspect-ratio: 850 / 478.5;
   object-fit: cover;
@@ -264,11 +274,11 @@ h2 {
   text-align: justify;
 }
 
-.about-section {
+.industry-section {
   padding: 0;
 }
 
-.about-section>.section-content {
+.industry-section>.section-content {
   display: grid;
   grid-template-columns: minmax(0, 551.5px) minmax(0, 551.5px);
   gap: 17%;
@@ -346,9 +356,9 @@ h2 {
   object-fit: contain;
 }
 
-.about-top-right {
+.industry-top-left {
   top: 0;
-  right: 0;
+  left: 0;
   width: 48%;
   height: 30%;
   object-fit: contain;
@@ -356,7 +366,7 @@ h2 {
   opacity: .8;
 }
 
-.about-bottom-left {
+.industry-bottom-right {
   bottom: 0;
   right: 0;
   width: 48%;
@@ -506,16 +516,125 @@ h2 {
 
 .site-shell>.hero-section,
 .site-shell>.who-section,
-.site-shell>.about-section,
+.site-shell>.industry-section,
 .site-shell>.work-section {
   min-height: 100vh;
+}
+
+.about-photo {
+  max-width: min(100%, 60vw);
+  max-height: 90%;
+}
+
+.about-content {
+  min-height: 100vh;
+  gap: 15vw;
+  padding: 100px 0;
+}
+
+.line-heading {
+  width: 100%;
+  font-size: 32px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-family: var(--display-font);
+  margin-bottom: 16px;
+}
+
+.line-heading hr {
+  flex: 1;
+  height: 1px;
+}
+
+.whatweoffer-cards {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 15px 25px;
+}
+
+.whatweoffer-card {
+  height: 525px;
+  min-width: 200px;
+  width: 100%;
+  max-width: 300px;
+  background-color: green;
+  border-radius: 35px;
+  position: relative;
+  padding: 35px 30px;
+}
+
+.whatweoffer-card > img {
+  width: calc(100% + 2px);
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+}
+
+.whatweoffer-card > h1 {
+  font-family: var(--display-font);
+  font-size: 40px;
+  color: #111;
+  margin: 0;
+  margin-bottom: 5px;
+}
+
+.whatweoffer-card > p {
+  font-family: var(--body-font);
+  text-align: justify;
+  color: #111;
+  font-size: 12px;
+  margin: 0;
+}
+
+.team-section {
+  padding: 100px 0;
+}
+
+.team-content > .line-heading, .team-content > p {
+  margin: 5px 0;
+}
+
+.team-cards {
+  margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.team-card {
+  width: 150px;
+}
+
+.team-card > img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: gray;
+}
+
+.team-card > h2 {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.team-card > h3 {
+  background: white;
+  font-weight: normal;
+  color: #111;
+  font-size: 14px;
+  margin: 5px 0;
+  width: min-content;
+  padding: 0 2px;
 }
 
 @media (max-width: 900px) {
 
   .hero-section,
   .who-section,
-  .about-section,
+  .industry-section,
   .work-section {
     min-height: 100vh;
   }
@@ -562,17 +681,11 @@ h2 {
     padding: 0;
   }
 
-  .who-section>.section-content {
-    top: 50%;
-    left: 7%;
-    width: 86%;
-  }
-
   .section-grid {
     display: block;
   }
 
-  .about-photo {
+  .industry-photo {
     width: 100%;
   }
 
@@ -581,11 +694,11 @@ h2 {
     margin-top: 24px;
   }
 
-  .about-section {
+  .industry-section {
     padding: 70px 7%;
   }
 
-  .about-section>.section-content {
+  .industry-section>.section-content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -613,6 +726,18 @@ h2 {
     width: fit-content;
     max-height: 50px;
     margin: 0;
+  }
+
+  .about-photo {
+    margin-top: 50px;
+    left: 50%;
+    right: 50%;
+    position: relative;
+    transform: translateX(-50%);
+  }
+
+  .whatweoffer-cards {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -711,7 +836,7 @@ h2 {
     height: 45%;
   }
 
-  .about-section {
+  .industry-section {
     min-height: unset !important;
   }
 
@@ -719,7 +844,7 @@ h2 {
     font-size: 32px;
   }
 
-  .about-section {
+  .industry-section {
     padding: 0;
   }
 
