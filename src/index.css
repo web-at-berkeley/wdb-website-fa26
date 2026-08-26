@@ -741,8 +741,57 @@ h2 {
   padding: 50px 0;
 }
 
-.apply-cards {
+.contact-content {
+  min-height: 100vh;
+  gap: 20vw;
+  padding: 100px 0;
+  position: relative;
+}
 
+.hero-client, .hero-student {
+  position: absolute;
+  top: 0;
+  right: -120px;
+  width: 100px;
+}
+
+.contact-content > .section-copy > div {
+  position: relative;
+}
+
+.contact-content p {
+  font-size: 14px;
+}
+
+.contact-content input,
+.contact-content textarea {
+  width: 100%;
+  height: 30px;
+  background: transparent;
+  border: 2px solid #1E1E1E;
+  outline: none;
+}
+
+.contact-content input:focus,
+.contact-content textarea:focus {
+  border: 1px solid gray;
+}
+
+.contact-content textarea {
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+.contact-content label {
+  color: #A9A9A9;
+  font-family: "Alte Haas Grotesk";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
 }
 
 @media (max-width: 900px) {
@@ -853,6 +902,25 @@ h2 {
 
   .whatweoffer-cards {
     grid-template-columns: 1fr;
+  }
+
+  .hero-client, .hero-student {
+    display: none;
+  }
+
+  .contact-form {
+    position: absolute;
+    display: block;
+    background-color: #111;
+    border: 2px solid #1E1E1E;
+    padding: 30px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 95%;
+    height: fit-content;
+    border-radius: 25px;
   }
 }
 

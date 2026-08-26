@@ -26,12 +26,12 @@ function Navbar() {
                     Services
                 </Link>
 
-                <Link to="/decal" onClick={closeMenu}>
+                <Link to="https://fullstackdecal.com" onClick={closeMenu}>
                     Decal
                 </Link>
 
                 <Link to="/contact" onClick={closeMenu}>
-                    Work with Us
+                    Contact
                 </Link>
 
                 <Link to="/apply" onClick={closeMenu}>
