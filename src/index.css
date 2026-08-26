@@ -718,6 +718,33 @@ h2 {
   bottom: 0;
 }
 
+.apply-title {
+  max-width: min(750px, 90%);
+  position: relative;
+}
+
+.hero-brackets {
+  position: absolute;
+  width: 75px;
+  left: -60px;
+  bottom: -50px;
+}
+
+.hero-wdb {
+  position: absolute;
+  width: 150px;
+  right: -50px;
+  top: -50px;
+}
+
+.timeline-content {
+  padding: 50px 0;
+}
+
+.apply-cards {
+
+}
+
 @media (max-width: 900px) {
 
   .hero-section,

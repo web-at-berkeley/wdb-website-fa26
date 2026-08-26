@@ -53,7 +53,7 @@ function Services() {
                 </div>
             </section>
 
-            <section className="team-section ruled-section" id="team">
+            <section className="team-section ruled-section" id="projects">
                 <div className="section-content team-content">
                     <h2 className="line-heading">Our Past Projects<hr></hr></h2>
                     <p>Reach out to us directly to learn more about our projects!</p>
