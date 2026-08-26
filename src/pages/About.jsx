@@ -12,8 +12,6 @@ const weOfferSocial = '/about/weoffer/social.png'
 const weOfferTopLeft = '/about/weoffer/top-left-bg.png'
 
 function About() {
-    const [openTrack, setOpenTrack] = useState(0)
-
     return (
         <main className="site-shell">
             <Navbar></Navbar>
@@ -26,8 +24,8 @@ function About() {
                 </div>
             </section>
 
-            <section className="whatweoffer-section" id="whatweoffer">
-                <img className="hero-background industry-top-left" src={weOfferTopLeft} alt="" />
+            <section className="whatweoffer-section ruled-section" id="whatweoffer">
+                <img className="industry-top-left" src={weOfferTopLeft} alt="" />
                 <div className="section-content whatweoffer-content">
                     <h2 className="line-heading">What We Offer<hr></hr></h2>
                     <div className="whatweoffer-cards">
@@ -50,7 +48,7 @@ function About() {
                 </div>
             </section>
 
-            <section className="team-section" id="team">
+            <section className="team-section ruled-section" id="team">
                 <div className="section-content team-content">
                     <h2 className="line-heading">Meet the Team<hr></hr></h2>
                     <p>Our current Fall 2026 Executive Board</p>
