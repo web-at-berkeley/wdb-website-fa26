@@ -1,4 +1,3 @@
-import ArrowButton from './ArrowButton'
 
 const offerGraphic = '/shared/weoffer.png'
 const berkeleyLogo = '/shared/berkeley-logo.png'
@@ -18,7 +17,6 @@ export default function Footer() {
                             <br />
                             & Good Memories :)
                         </p>
-                        <ArrowButton>Learn More</ArrowButton>
                     </div>
 
                     <img
@@ -42,8 +40,8 @@ export default function Footer() {
                     <a href="#about">About Us</a>
                     <a href="#services">Services</a>
                     <a href="#decal">Decal</a>
-                    <a href="#contact">Work with Us</a>
-                    <a href="#apply">Apply</a>
+                    <a href="/contact">Work with Us</a>
+                    <a href="/apply">Apply</a>
                 </div>
 
                 <hr style={{ width: '100%', height: 0, flex: '0 0 100%' }} />

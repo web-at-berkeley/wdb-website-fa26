@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
-import ArrowButton from '../components/ArrowButton.jsx'
 
 const heroTopRight = '/about/hero/top-right-bg.png'
 const heroBottomLeft = '/about/hero/btm-left-bg.png'
@@ -19,7 +18,11 @@ function About() {
                 <img className="hero-background hero-top-right" src={heroTopRight} alt="" />
                 <img className="hero-background hero-bottom-left" src={heroBottomLeft} alt="" />
                 <div className="section-content section-grid about-content">
-                    <div className="section-copy"><h2 className="line-heading" style={{ fontSize: "24px" }}>About us<hr></hr></h2><h2>Our priorities?<br></br><span>DEVELOPMENT</span></h2><p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p><ArrowButton>Learn More</ArrowButton></div>
+                    <div className="section-copy">
+                        <h2 className="line-heading" style={{ fontSize: "24px" }}>About us<hr /></h2>
+                        <h2>Our priorities?<br /><span>DEVELOPMENT</span></h2>
+                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
+                    </div>
                     <img className="about-photo" src={heroImage} alt="The WDB community" />
                 </div>
             </section>

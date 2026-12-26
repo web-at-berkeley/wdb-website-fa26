@@ -30,7 +30,7 @@ function Services() {
                                 <p>Public workshops held for the UC Berkeley community</p>
                             </div>
                         </div>
-                        <ArrowButton style={{marginLeft:"auto"}}>Work with Us</ArrowButton>
+                        <ArrowButton href="/contact" style={{marginLeft:"auto"}}>Work with Us</ArrowButton>
                     </div>
                     <div style={{position: 'relative'}}>
                         <img className="hero-background hero-pencils" src={heroPencils} alt="" />

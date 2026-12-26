@@ -217,6 +217,7 @@ button {
   font-weight: normal;
   font-size: 12pt;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .arrow-button img {
@@ -293,29 +294,34 @@ h2 {
 }
 
 .industry-row {
-  display: block;
   width: min(523px, 100%);
   padding: 0 0 38px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
+}
+
+.industry-row h2 {
+  margin: 0;
 }
 
 .industry-heading {
   display: flex;
   align-items: center;
+  width: 100%;
   gap: 14px;
-  color: #5b5b5b;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #999;
   font-family: var(--code-font);
   font-size: clamp(34px, 3.2vw, 56px);
   font-stretch: normal;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
 }
 
-.industry-row.is-open .industry-heading {
+.industry-heading[aria-expanded="true"] {
   color: #fff;
 }
 
@@ -323,6 +329,31 @@ h2 {
   margin-left: 10px;
   font-size: 40px;
   font-weight: 400;
+}
+
+.industry-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.industry-panel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.industry-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .industry-panel {
+    transition: grid-template-rows .28s ease, opacity .22s ease;
+  }
+
+  .industry-heading {
+    transition: color .16s ease;
+  }
 }
 
 .industry-copy {
@@ -476,6 +507,43 @@ h2 {
   align-items: flex-end;
   gap: 4px;
   font-size: 10pt;
+}
+
+:where(.arrow-button, .brand, .site-header nav a, .hamburger, .industry-heading, .site-footer a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .arrow-button:hover,
+  .site-header nav a:last-child:hover {
+    background-color: rgb(255 255 255 / 16%);
+  }
+
+  .site-header nav a:not(:last-child):hover,
+  .site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .brand:hover img {
+    filter: drop-shadow(0 0 5px rgb(255 255 255 / 65%));
+  }
+
+  .industry-heading:hover {
+    color: #c8e57d;
+  }
+
+  .hamburger:hover span {
+    background-color: #c8e57d;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .arrow-button,
+  .site-header nav a:last-child {
+    transition: background-color .16s ease;
+  }
 }
 
 .footer-logos {
@@ -718,9 +786,28 @@ h2 {
   bottom: 0;
 }
 
+.site-shell > .apply-hero {
+  min-height: 0;
+}
+
+.apply-hero .hero-content {
+  height: auto;
+  min-height: min(60svh, 500px);
+  padding-block: clamp(68px, 10svh, 100px) clamp(24px, 5svh, 48px);
+  gap: 18px;
+}
+
 .apply-title {
   max-width: min(750px, 90%);
   position: relative;
+}
+
+.apply-title .line-heading {
+  margin-top: 0;
+}
+
+.apply-title p {
+  margin: 12px 0 0;
 }
 
 .hero-brackets {
@@ -738,7 +825,63 @@ h2 {
 }
 
 .timeline-content {
-  padding: 50px 0;
+  padding: clamp(24px, 5svh, 40px) 0 50px;
+}
+
+.apply-cards {
+  display: grid;
+  gap: 20px;
+}
+
+.apply-card {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 16px;
+  background: #111;
+}
+
+.apply-card :is(h3, h4, p) {
+  margin: 0;
+}
+
+.apply-card :is(h3, h4) {
+  font-family: var(--display-font);
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.1;
+}
+
+.apply-card p {
+  line-height: 1.5;
+}
+
+.apply-event-date {
+  color: #c8e57d;
+  font-family: var(--code-font);
+}
+
+.invite-only-heading {
+  margin-top: 40px;
+}
+
+.coffee-chats {
+  width: 100%;
+}
+
+.coffee-chats summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.coffee-chats iframe {
+  display: block;
+  margin-top: 12px;
+  border: 0;
+  background: #fff;
 }
 
 .contact-content {
@@ -909,17 +1052,11 @@ h2 {
   }
 
   .contact-form {
-    position: absolute;
-    display: block;
+    width: min(100%, 500px);
+    margin: 40px auto 0;
+    padding: clamp(16px, 4vw, 30px);
     background-color: #111;
     border: 2px solid #1E1E1E;
-    padding: 30px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 500px;
-    max-width: 95%;
-    height: fit-content;
     border-radius: 25px;
   }
 }

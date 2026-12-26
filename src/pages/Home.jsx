@@ -35,27 +35,63 @@ function Home() {
                 <img className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
                 <img className="hero-postit" src={heroPostit} alt="" />
                 <img className="hero-tag" src={heroTag} alt="" />
-                <div className="hero-content"><img className="hero-title" src={heroTitle} alt="Web Development at Berkeley" /><div className="hero-actions"><ArrowButton>Apply Now</ArrowButton><ArrowButton>Work with Us</ArrowButton></div></div>
+                <div className="hero-content">
+                    <img className="hero-title" src={heroTitle} alt="Web Development at Berkeley" />
+                    <div className="hero-actions">
+                        <ArrowButton href="/apply">Apply Now</ArrowButton>
+                        <ArrowButton href="/contact">Work with Us</ArrowButton>
+                    </div>
+                </div>
             </section>
 
             <section className="who-section ruled-section" id="who">
                 <div className="section-content section-grid industry-grid">
                     <img className="industry-photo" src={groupPhoto} alt="The WDB community" />
-                    <div className="section-copy"><h2>Who We Are</h2><p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to UC Berkeley students.</p><ArrowButton>Learn More</ArrowButton></div>
+                    <div className="section-copy">
+                        <h2>Who We Are</h2>
+                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to UC Berkeley students.</p>
+                    </div>
                 </div>
             </section>
 
             <section className="industry-section ruled-section" id="industry">
                 <img className="section-background industry-top-left" src={industryTopLeft} alt="" />
                 <img className="section-background industry-bottom-right" src={industryBottomRight} alt="" />
-                <div className="section-content industry-content"><div className="industry-list">
-                    {tracks.map(([lead, title, heading, copy], index) => (
-                        <button className={`industry-row ${openTrack === index ? 'is-open' : ''}`} key={title} onClick={() => setOpenTrack(index)}>
-                            <span className="industry-heading">{lead} {title}<b>→</b></span>
-                            {openTrack === index && <span className="industry-copy"><strong>{heading}</strong><small>{copy}</small></span>}
-                        </button>
-                    ))}
-                </div><div className="industry-art"><img src={industryGraphic} alt="Illustrated program pathways" /></div></div>
+                <div className="section-content industry-content">
+                    <div className="industry-list">
+                        {tracks.map(([lead, title, heading, copy], index) => {
+                            const isOpen = openTrack === index
+                            const panelId = `industry-panel-${lead}`
+
+                            return (
+                                <div className="industry-row" key={title}>
+                                    <h2>
+                                        <button
+                                            className="industry-heading"
+                                            type="button"
+                                            aria-expanded={isOpen}
+                                            aria-controls={panelId}
+                                            onClick={() => setOpenTrack(index)}
+                                        >
+                                            {lead} {title}<b aria-hidden="true">→</b>
+                                        </button>
+                                    </h2>
+                                    <div className="industry-panel" id={panelId} inert={!isOpen}>
+                                        <div className="industry-panel-inner">
+                                            <div className="industry-copy">
+                                                <strong>{heading}</strong>
+                                                <small>{copy}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )
+                        })}
+                    </div>
+                    <div className="industry-art">
+                        <img src={industryGraphic} alt="Illustrated program pathways" />
+                    </div>
+                </div>
             </section>
 
             <section className="work-section ruled-section" id="work">
