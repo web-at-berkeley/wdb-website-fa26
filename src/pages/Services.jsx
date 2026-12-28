@@ -3,10 +3,15 @@ import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ArrowButton from '../components/ArrowButton.jsx'
 import HeroScrollLink from '../components/HeroScrollLink.jsx'
+import StickerArt from '../components/StickerArt.jsx'
+import { contactEmailHref } from '../contactEmail.js'
 
 const heroTopLeft = '/services/hero/top-left-bg.png'
 const heroBottomRight = '/services/hero/btm-right-bg.png'
 const heroPencils = '/services/hero/pencils.png'
+const projectEmailSubject = 'Question about WDB projects'
+const projectEmailBody = 'Hi WDB,\r\n\r\nI’d like to learn more about your past projects.\r\n\r\n'
+const projectEmailHref = `${contactEmailHref}?subject=${encodeURIComponent(projectEmailSubject)}&body=${encodeURIComponent(projectEmailBody)}`
 
 function Services() {
     return (
@@ -14,7 +19,8 @@ function Services() {
             <Navbar></Navbar>
             <section className="hero-section hero-with-scroll-link" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
-                <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
+                <img className="hero-background hero-bottom-right services-hero-pattern" src={heroBottomRight} alt="" />
+                <StickerArt className="hero-background hero-bottom-right services-mouse-sticker" src={heroBottomRight} />
                 <div className="section-content section-grid services-content">
                     <div className="section-copy">
                         <h2 className="line-heading">Our Services<hr></hr></h2>
@@ -34,7 +40,7 @@ function Services() {
                         <ArrowButton href="/contact" style={{marginLeft:"auto"}}>Work with Us</ArrowButton>
                     </div>
                     <div style={{position: 'relative'}}>
-                        <img className="hero-background hero-pencils" src={heroPencils} alt="" />
+                        <StickerArt className="hero-background hero-pencils" src={heroPencils} />
                         <h2 className="line-heading">Design Branch<hr></hr></h2>
                         <p>Web Development at Berkeley’s Design Branch is responsible for the initial stages of our projects, where they carry out and synthesize extensive research inot key design strategies that model the final product.</p>                        <ul><li>Brand Strategy</li>
                             <li>UI/UX Research</li>
@@ -68,7 +74,7 @@ function Services() {
                         <div className="project-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3><p>Description</p></div>
                     </div>
                     <div style={{ marginTop: "50px", display: "flex", justifyContent: "center" }}>
-                        <ArrowButton>Like the projects? Shoot us an email</ArrowButton>
+                        <ArrowButton href={projectEmailHref}>Like the projects? Shoot us an email</ArrowButton>
                     </div>
                 </div>
             </section>

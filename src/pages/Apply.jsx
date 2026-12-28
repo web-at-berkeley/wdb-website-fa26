@@ -1,6 +1,7 @@
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ArrowButton from '../components/ArrowButton.jsx'
+import StickerArt from '../components/StickerArt.jsx'
 
 const heroTopLeft = '/apply/hero/top-left-bg.png'
 const heroBottomRight = '/apply/hero/btm-right-bg.png'
@@ -71,8 +72,8 @@ function Apply() {
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
                 <div className="hero-content">
                     <div className="apply-title">
-                        <img className="hero-background hero-wdb" src={heroWDB} alt="" />
-                        <img className="hero-background hero-brackets" src={heroBrackets} alt="" />
+                        <StickerArt className="hero-background hero-wdb" src={heroWDB} />
+                        <StickerArt className="hero-background hero-brackets" src={heroBrackets} />
                         <h2 className="line-heading">Spring 2027<hr></hr></h2>
                         <img className="hero-title" src={heroText} alt="Recruitment" />
                         <p>
@@ -81,7 +82,7 @@ function Apply() {
                         </p>
                     </div>
                     <div className="hero-actions">
-                        <ArrowButton href={applicationUrl}>Club Application</ArrowButton>
+                        <ArrowButton href={applicationUrl} newTab>Club Application</ArrowButton>
                     </div>
                 </div>
             </section>
@@ -96,7 +97,7 @@ function Apply() {
                                 <h3>{title}</h3>
                                 {location && <p><strong>Location:</strong> {location}</p>}
                                 <p>{description}</p>
-                                {application && <ArrowButton href={applicationUrl}>Club Application</ArrowButton>}
+                                {application && <ArrowButton href={applicationUrl} newTab>Club Application</ArrowButton>}
                                 {coffeeChats && (
                                     <details className="coffee-chats" id="chat">
                                         <summary>View coffee chat availability</summary>

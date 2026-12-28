@@ -1,4 +1,8 @@
 
+import { contactEmailHref } from '../contactEmail.js'
+import NewTabLink from './NewTabLink.jsx'
+import StickerPhoto from './StickerPhoto.jsx'
+
 const offerGraphic = '/shared/weoffer.png'
 const berkeleyLogo = '/shared/berkeley-logo.png'
 const logoBlack = '/shared/logo-black.png'
@@ -19,7 +23,8 @@ export default function Footer() {
                         </p>
                     </div>
 
-                    <img
+                    <StickerPhoto
+                        className="weoffer-photo"
                         src={offerGraphic}
                         alt="WDB community event"
                     />
@@ -28,18 +33,17 @@ export default function Footer() {
 
             <footer className="site-footer" id="contact">
                 <div className="footer-left">
-                    <a href="mailto:hello@webatberkeley.org">
+                    <a href={contactEmailHref}>
                         Email - Work with Us!
                     </a>
-                    <a href="#contact">Instagram</a>
-                    <a href="#contact">Facebook</a>
-                    <a href="#contact">LinkedIn</a>
+                    <NewTabLink href="https://www.instagram.com/webatberkeley/">Instagram</NewTabLink>
+                    <NewTabLink href="https://linktr.ee/webdevatberkeley">Linktree</NewTabLink>
+                    <NewTabLink href="https://www.linkedin.com/company/web-dev-at-berkeley/">LinkedIn</NewTabLink>
                 </div>
 
                 <div className="footer-right">
-                    <a href="#about">About Us</a>
-                    <a href="#services">Services</a>
-                    <a href="#decal">Decal</a>
+                    <a href="/about">About Us</a>
+                    <a href="/services">Services</a>
                     <a href="/contact">Work with Us</a>
                     <a href="/apply">Apply</a>
                 </div>

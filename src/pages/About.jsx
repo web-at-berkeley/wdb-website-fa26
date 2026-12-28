@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import HeroScrollLink from '../components/HeroScrollLink.jsx'
+import StickerPhoto from '../components/StickerPhoto.jsx'
 
 const heroTopRight = '/about/hero/top-right-bg.png'
 const heroBottomLeft = '/about/hero/btm-left-bg.png'
@@ -12,18 +13,18 @@ const weOfferSocial = '/about/weoffer/social.png'
 const weOfferTopLeft = '/about/weoffer/top-left-bg.png'
 
 const executiveBoard = [
-    ['Ryan', 'President'],
-    ['Jae', 'President'],
+    ['Ryan', 'President', 'ryan.png'],
+    ['Jae', 'President', 'jae.png'],
     ['Ritam', 'External VP'],
     ['Dhruv', 'External VP'],
-    ['Trinity', 'Internal VP'],
-    ['Alyssa', 'Internal VP'],
+    ['Trinity', 'Internal VP', 'trinity.jpg'],
+    ['Alyssa', 'Internal VP', 'alyssa.jpg'],
     ['Yuting', 'VP Marketing'],
     ['Lehuy', 'VP Professional Development'],
     ['Altay', 'VP Bootcamp Dev'],
     ['Elaine', 'VP Bootcamp Design'],
     ['Maggie', 'VP Design'],
-    ['Marianne', 'VP Finance'],
+    ['Marianne', 'VP Finance', 'marianne.jpeg'],
 ]
 
 function About() {
@@ -39,7 +40,7 @@ function About() {
                         <h2>Our priorities?<br /><span>DEVELOPMENT</span></h2>
                         <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
                     </div>
-                    <img className="about-photo" src={heroImage} alt="The WDB community" />
+                    <StickerPhoto className="about-photo" src={heroImage} alt="The WDB community" />
                 </div>
                 <HeroScrollLink href="#whatweoffer">What We Offer</HeroScrollLink>
             </section>
@@ -73,9 +74,13 @@ function About() {
                     <h2 className="line-heading">Meet the Team<hr></hr></h2>
                     <p>Our current Fall 2026 Executive Board</p>
                     <div className="team-cards">
-                        {executiveBoard.map(([name, role]) => (
+                        {executiveBoard.map(([name, role, headshot]) => (
                             <div className="team-card" key={name}>
-                                <div className="team-photo-placeholder" aria-hidden="true" />
+                                {headshot ? (
+                                    <img className="team-photo" src={`/about/headshots/${headshot}`} alt="" loading="lazy" />
+                                ) : (
+                                    <div className="team-photo" aria-hidden="true" />
+                                )}
                                 <h2>{name}</h2>
                                 <h3>{role}</h3>
                             </div>

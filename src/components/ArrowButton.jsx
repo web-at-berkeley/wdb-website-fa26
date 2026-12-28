@@ -1,12 +1,14 @@
+import NewTabLink from './NewTabLink.jsx'
+
 const arrowAsset =
     '/shared/arrow.svg'
 
-function ArrowButton({ children, href = '#contact' }) {
+function ArrowButton({ children, newTab = false, as: Element = newTab ? NewTabLink : 'a', href = '#contact', type }) {
     return (
-        <a className="arrow-button" href={href}>
+        <Element className="arrow-button" href={Element === 'a' || Element === NewTabLink ? href : undefined} type={type}>
             <span>{children}</span>
             <img src={arrowAsset} alt="" />
-        </a>
+        </Element>
     )
 }
 

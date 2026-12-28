@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ArrowButton from '../components/ArrowButton.jsx'
 import HeroScrollLink from '../components/HeroScrollLink.jsx'
+import StickerArt from '../components/StickerArt.jsx'
+import StickerPhoto from '../components/StickerPhoto.jsx'
 
 const heroLaptop = '/home/hero/laptop.png'
 const heroPostit = '/home/hero/postit.png'
@@ -26,6 +28,26 @@ const tracks = [
 
 function Home() {
     const [openTrack, setOpenTrack] = useState(0)
+    const industryList = useRef(null)
+
+    useEffect(() => {
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+        if (typeof IntersectionObserver !== 'function') return
+
+        const observer = new IntersectionObserver((entries) => {
+            for (const { target, intersectionRatio } of entries) {
+                if (intersectionRatio < 0.75) continue
+
+                target.classList.add('industry-heading-highlight')
+                observer.unobserve(target)
+            }
+        }, { threshold: 0.75 })
+
+        const buttons = industryList.current.querySelectorAll('.industry-heading')
+        buttons.forEach(button => observer.observe(button))
+
+        return () => observer.disconnect()
+    }, [])
 
     return (
         <main className="site-shell">
@@ -33,9 +55,9 @@ function Home() {
             <section className="hero-section hero-with-scroll-link" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
-                <img className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
-                <img className="hero-postit" src={heroPostit} alt="" />
-                <img className="hero-tag" src={heroTag} alt="" />
+                <StickerPhoto className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
+                <StickerArt className="hero-postit" src={heroPostit} />
+                <StickerArt className="hero-tag" src={heroTag} />
                 <div className="hero-content">
                     <img className="hero-title" src={heroTitle} alt="Web Development at Berkeley" />
                     <div className="hero-actions">
@@ -60,7 +82,7 @@ function Home() {
                 <img className="section-background industry-top-left" src={industryTopLeft} alt="" />
                 <img className="section-background industry-bottom-right" src={industryBottomRight} alt="" />
                 <div className="section-content industry-content">
-                    <div className="industry-list">
+                    <div className="industry-list" ref={industryList}>
                         {tracks.map(([lead, title, heading, copy], index) => {
                             const isOpen = openTrack === index
                             const panelId = `industry-panel-${lead}`
