@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ArrowButton from '../components/ArrowButton.jsx'
+import HeroScrollLink from '../components/HeroScrollLink.jsx'
 
 const heroLaptop = '/home/hero/laptop.png'
 const heroPostit = '/home/hero/postit.png'
@@ -29,7 +30,7 @@ function Home() {
     return (
         <main className="site-shell">
             <Navbar></Navbar>
-            <section className="hero-section" id="top">
+            <section className="hero-section hero-with-scroll-link" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
                 <img className="hero-laptop" src={heroLaptop} alt="Laptop keyboard collage" />
@@ -42,13 +43,14 @@ function Home() {
                         <ArrowButton href="/contact">Work with Us</ArrowButton>
                     </div>
                 </div>
+                <HeroScrollLink href="#who">Meet WDB</HeroScrollLink>
             </section>
 
-            <section className="who-section ruled-section" id="who">
+            <section className="who-section ruled-section" id="who" aria-labelledby="who-heading" tabIndex={-1}>
                 <div className="section-content section-grid industry-grid">
                     <img className="industry-photo" src={groupPhoto} alt="The WDB community" />
                     <div className="section-copy">
-                        <h2>Who We Are</h2>
+                        <h2 id="who-heading">Who We Are</h2>
                         <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to UC Berkeley students.</p>
                     </div>
                 </div>

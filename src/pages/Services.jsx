@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ArrowButton from '../components/ArrowButton.jsx'
+import HeroScrollLink from '../components/HeroScrollLink.jsx'
 
 const heroTopLeft = '/services/hero/top-left-bg.png'
 const heroBottomRight = '/services/hero/btm-right-bg.png'
@@ -11,13 +12,13 @@ function Services() {
     return (
         <main className="site-shell">
             <Navbar></Navbar>
-            <section className="hero-section" id="top">
+            <section className="hero-section hero-with-scroll-link" id="top">
                 <img className="hero-background hero-top-left" src={heroTopLeft} alt="" />
                 <img className="hero-background hero-bottom-right" src={heroBottomRight} alt="" />
                 <div className="section-content section-grid services-content">
                     <div className="section-copy">
                         <h2 className="line-heading">Our Services<hr></hr></h2>
-                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
+                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
                         <div className="services-two-col">
                             <div>
                                 <h1>15+</h1>
@@ -51,11 +52,12 @@ function Services() {
                         </ul>
                     </div>
                 </div>
+                <HeroScrollLink href="#projects">See Past Projects</HeroScrollLink>
             </section>
 
-            <section className="team-section ruled-section" id="projects">
+            <section className="team-section ruled-section" id="projects" aria-labelledby="projects-heading" tabIndex={-1}>
                 <div className="section-content team-content">
-                    <h2 className="line-heading">Our Past Projects<hr></hr></h2>
+                    <h2 className="line-heading" id="projects-heading">Our Past Projects<hr></hr></h2>
                     <p>Reach out to us directly to learn more about our projects!</p>
                     <div className="project-cards">
                         <div className="project-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3><p>Description</p></div>

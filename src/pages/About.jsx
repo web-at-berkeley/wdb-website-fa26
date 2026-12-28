@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import HeroScrollLink from '../components/HeroScrollLink.jsx'
 
 const heroTopRight = '/about/hero/top-right-bg.png'
 const heroBottomLeft = '/about/hero/btm-left-bg.png'
@@ -10,27 +11,43 @@ const weOfferProf = '/about/weoffer/prof.png'
 const weOfferSocial = '/about/weoffer/social.png'
 const weOfferTopLeft = '/about/weoffer/top-left-bg.png'
 
+const executiveBoard = [
+    ['Ryan', 'President'],
+    ['Jae', 'President'],
+    ['Ritam', 'External VP'],
+    ['Dhruv', 'External VP'],
+    ['Trinity', 'Internal VP'],
+    ['Alyssa', 'Internal VP'],
+    ['Yuting', 'VP Marketing'],
+    ['Lehuy', 'VP Professional Development'],
+    ['Altay', 'VP Bootcamp Dev'],
+    ['Elaine', 'VP Bootcamp Design'],
+    ['Maggie', 'VP Design'],
+    ['Marianne', 'VP Finance'],
+]
+
 function About() {
     return (
         <main className="site-shell">
             <Navbar></Navbar>
-            <section className="hero-section" id="top">
+            <section className="hero-section hero-with-scroll-link" id="top">
                 <img className="hero-background hero-top-right" src={heroTopRight} alt="" />
                 <img className="hero-background hero-bottom-left" src={heroBottomLeft} alt="" />
                 <div className="section-content section-grid about-content">
                     <div className="section-copy">
                         <h2 className="line-heading" style={{ fontSize: "24px" }}>About us<hr /></h2>
                         <h2>Our priorities?<br /><span>DEVELOPMENT</span></h2>
-                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
+                        <p>Web Development at Berkeley is UC Berkeley's premier development and design focused organization, bringing full-stack web development education and hands-on industry development experience to the UC Berkeley students.</p>
                     </div>
                     <img className="about-photo" src={heroImage} alt="The WDB community" />
                 </div>
+                <HeroScrollLink href="#whatweoffer">What We Offer</HeroScrollLink>
             </section>
 
-            <section className="whatweoffer-section ruled-section" id="whatweoffer">
+            <section className="whatweoffer-section ruled-section" id="whatweoffer" aria-labelledby="whatweoffer-heading" tabIndex={-1}>
                 <img className="industry-top-left" src={weOfferTopLeft} alt="" />
                 <div className="section-content whatweoffer-content">
-                    <h2 className="line-heading">What We Offer<hr></hr></h2>
+                    <h2 className="line-heading" id="whatweoffer-heading">What We Offer<hr></hr></h2>
                     <div className="whatweoffer-cards">
                         <div className="whatweoffer-card" style={{ backgroundColor: "#B9D067" }}>
                             <h1>Professional Development</h1>
@@ -56,12 +73,13 @@ function About() {
                     <h2 className="line-heading">Meet the Team<hr></hr></h2>
                     <p>Our current Fall 2026 Executive Board</p>
                     <div className="team-cards">
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
-                        <div className="team-card"><img aria-hidden="true" src=""></img><h2>Name</h2><h3>Role</h3></div>
+                        {executiveBoard.map(([name, role]) => (
+                            <div className="team-card" key={name}>
+                                <div className="team-photo-placeholder" aria-hidden="true" />
+                                <h2>{name}</h2>
+                                <h3>{role}</h3>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

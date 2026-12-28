@@ -32,9 +32,9 @@ function Navbar() {
                     Services
                 </Link>
 
-                <Link to="https://fullstackdecal.com" onClick={handleNavigation}>
+                {/* <Link to="https://fullstackdecal.com" onClick={handleNavigation}>
                     Decal
-                </Link>
+                </Link> */}
 
                 <Link to="/contact" onClick={handleNavigation}>
                     Contact
