@@ -15,15 +15,15 @@ const weOfferTopLeft = '/about/weoffer/top-left-bg.png'
 const executiveBoard = [
     ['Ryan', 'President', 'ryan.png'],
     ['Jae', 'President', 'jae.png'],
-    ['Ritam', 'External VP'],
+    ['Ritam', 'External VP', 'ritam.png'],
     ['Dhruv', 'External VP'],
     ['Trinity', 'Internal VP', 'trinity.jpg'],
     ['Alyssa', 'Internal VP', 'alyssa.jpg'],
     ['Yuting', 'VP Marketing'],
-    ['Lehuy', 'VP Professional Development'],
-    ['Altay', 'VP Bootcamp Dev'],
+    ['Lehuy', 'VP Professional Development', 'lui.webp'],
+    ['Altay', 'VP Bootcamp Dev', 'altay.png'],
     ['Elaine', 'VP Bootcamp Design'],
-    ['Maggie', 'VP Design'],
+    ['Maggie', 'VP Design', 'maggie.jpeg'],
     ['Marianne', 'VP Finance', 'marianne.jpeg'],
 ]
 

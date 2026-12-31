@@ -48,7 +48,7 @@ export default function Footer() {
                     <a href="/apply">Apply</a>
                 </div>
 
-                <hr style={{ width: '100%', height: 0, flex: '0 0 100%' }} />
+                <hr className="footer-divider" />
 
                 <div className="footer-logos">
                     <img

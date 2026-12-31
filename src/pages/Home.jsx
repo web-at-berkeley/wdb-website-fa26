@@ -20,6 +20,19 @@ const whereGraphic = '/home/where/where.png'
 const whereTopLeft = '/home/where/top-left-bg.png'
 const whereBottomLeft = '/home/where/btm-left-bg.png'
 
+const employerLogoRows = [
+    {
+        direction: 'left',
+        names: 'Microsoft, Google, OpenAI, Apple, Figma, Tesla, Meta, DoorDash, and Datadog',
+        additional: [['Quizlet', 'quizlet', 291], ['Atlassian', 'atlassian', 519], ['X', 'x', 104]],
+    },
+    {
+        direction: 'right',
+        names: 'Notion, Amazon, Spotify, Roblox, Jane Street, Databricks, Coinbase, and Reddit',
+        additional: [['Scale AI', 'scale', 261], ['Adept', 'adept', 440], ['Hudson River Trading', 'hrt', 204]],
+    },
+]
+
 const tracks = [
     ['if', '{ industry }', 'Building The Next Generation Of Devs & Designers', "In our development initiative, we allow experienced developers to gain hands-on experience working with industry clients. Students will partake in the software engineering lifecycle, leading the design, build, and deployment stages of the client's website."],
     ['elif', '{ bootcamp }', 'Transforming Students Into Professionals', "WDB's Product Bootcamp bridges the gap between classroom-based education and industry-level design and development through real-world projects, best practices, and personalized mentorship."],
@@ -121,7 +134,40 @@ function Home() {
             <section className="work-section ruled-section" id="work">
                 <img className="section-background where-top-left" src={whereTopLeft} alt="" />
                 <img className="section-background where-bottom-left" src={whereBottomLeft} alt="" />
-                <div className="section-content work-content"><div className="work-heading"><h2>Where We Work</h2><p>Students with experience at the world's most influential companies</p></div><img className="logo-wall" src={whereGraphic} alt="Companies where WDB members have worked" /></div>
+                <div className="work-content">
+                    <div className="work-heading">
+                        <h2>Where We Work</h2>
+                        <p>Students with experience at the world's most influential companies</p>
+                    </div>
+                    <div className="logo-marquee">
+                        {employerLogoRows.map(({ direction, names, additional }, index) => (
+                            <div
+                                className={`logo-marquee-row logo-marquee-row-${direction}`}
+                                key={direction}
+                                role="region"
+                                aria-label={`Companies where WDB members have worked, row ${index + 1}`}
+                                tabIndex={0}
+                            >
+                                <div className="logo-marquee-track">
+                                    {[false, true].map(isCopy => (
+                                        <div
+                                            key={isCopy ? 'copy' : 'original'}
+                                            className={`logo-marquee-set${isCopy ? ' logo-marquee-copy' : ''}`}
+                                            aria-hidden={isCopy || undefined}
+                                        >
+                                            <div className="logo-wall-window">
+                                                <img src={whereGraphic} width={3456} height={246} alt={isCopy ? '' : names} />
+                                            </div>
+                                            {additional.map(([name, file, width]) => (
+                                                <img className="logo-marquee-addition" key={file} src={`/home/where/companies/${file}.png`} width={width} height={330} alt={isCopy ? '' : name} />
+                                            ))}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </section>
 
             <Footer></Footer>
